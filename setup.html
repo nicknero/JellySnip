@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JellySnip · Setup for Firefox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1119;color:#f6f8fe;font:16px/1.55 system-ui,sans-serif}
+main{max-width:780px;padding:48px 24px;margin:auto}header,section{padding:0 0 24px}header{display:flex;align-items:center;gap:12px;font-weight:750;font-size:22px}
+svg{width:32px;color:#6ce9cd}small{margin-left:auto;font-weight:550;font-size:13px;color:#aebbd1}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:-1.8px;line-height:1.06;margin:0 0 15px}
+p,li{color:#c5d0e2}p{margin:8px 0}li{margin:8px 0}ol{padding-left:22px}
+section{border-top:1px solid #293243;padding-top:20px}
+h2{font-size:21px;margin:0 0 10px;letter-spacing:-.3px}strong{color:white}code,kbd{font-size:14px;color:#88ecd8;background:#202a35;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+a.install{display:inline-flex;align-items:center;gap:10px;border-radius:12px;text-decoration:none;padding:13px 24px;background:#6ce9cd;color:#0e2825;font-weight:760;cursor:grab;margin:12px 0}a.install svg{color:#0e2825;width:24px}
+details{margin-top:12px;font-size:14px;color:#aebbd1}summary{cursor:pointer}textarea{width:100%;height:70px;resize:none}aside{margin:8px 0 26px}
+</style>
+<main>
+<header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 12M8 16 21 4"/></svg>JellySnip<small>1.1 · Firefox + Jellyfin</small></header>
+<h1>Clip the punchline.</h1>
+<aside><p>Save an MP4 with sound or a looping GIF with the dialogue burned in.</p></aside>
+<section><h2>1 &nbsp; Install the server plugin</h2>
+<p><strong>Using someone else's Jellyfin server?</strong> Skip to step 2. The server owner installs the plugin once for everyone. Ask them if you're not sure it's installed.</p>
+<ol>
+<li>Check the server version in the Jellyfin dashboard. This build targets <strong>12.1 through 12.4</strong>. Find the plugins directory under your Jellyfin data path.</li>
+<li>Stop the Jellyfin app in TrueNAS. Copy the <strong>JellySnip</strong> folder next to this page into the plugins directory in the persistent configuration dataset. Keep the DLL and <strong>meta.json</strong> together. Upgrading from 1.0? Replace both files and the old Firefox bookmark.</li>
+<li>On the official Docker image, the finished path inside the container is usually <code>/config/plugins/JellySnip/Jellyfin.Plugin.JellySnip.dll</code>. Use your actual data path if it differs. Start the app and check for JellySnip in the plugin list.</li>
+</ol><p>MP4 can use Intel Quick Sync. GIFs use the CPU.</p></section>
+<section><h2>2 &nbsp; Add the Firefox bookmark</h2>
+<p>Open this file in Firefox. Press <kbd>Ctrl + Shift + B</kbd> if the bookmarks toolbar is hidden. Drag the button below onto that toolbar.</p>
+<a class="install" href="BOOKMARK_URL" title="JellySnip" draggable="true" onclick="event.preventDefault();document.getElementById('help').open=true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 12M8 16 21 4"/></svg>JellySnip</a>
+<details id="help"><summary>Having trouble dragging the bookmark?</summary><p>Add a new bookmark named JellySnip. Copy the whole field below into its URL field and save it.</p><textarea readonly onclick="this.select()">BOOKMARK_URL</textarea></details>
+</section>
+<section><h2>3 &nbsp; Clip the moment</h2>
+<p>In Firefox, play a video on your own Jellyfin Web server. Click the bookmark just after the moment you want. It pauses the player. Choose <strong>Looping GIF</strong> for a silent loop of up to 10 seconds or <strong>MP4</strong> for up to a minute with audio. Set the start and end, then check <strong>Burn in subtitles</strong>. Pick a text track, type a caption, or choose Off. Click <strong>Create</strong>, preview the result, then click <strong>Save</strong>.</p>
+<p>Attach the file to your message. No Jellyfin login or link is needed to watch the file.</p>
+<details><summary>Permissions and limitations</summary><p>Use a Jellyfin account with download and audio and video transcoding permission. The bookmark uses your existing session on the same origin. It sends your selection to your own server. Clips are under 8 MB. GIFs are up to 480 pixels across. MP4s are up to 720p. Image-based subtitles such as PGS cannot be burned in. Use single-file library videos and embedded audio. See README for troubleshooting.</p></details></section>
+</main></html>
+
